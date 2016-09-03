@@ -1,1 +1,1 @@
-There is a focus on 8 bit processing, other file formats can be imported and converted. There are a number of manual processes used to accomplish the conversion.
+There is a focus on processing 8 bit data, other file formats can be imported and converted. There are a number of manual processes used to accomplish the conversion.
