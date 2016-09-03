@@ -1,0 +1,3 @@
+Real-time "time stretching" is accessible directly from the main display. For example, select a small range and zoom in (using Show Range). With Loop On, use Play Display and then using the Zoom Bar to move back and forth in the sound. Experiment with range sizes.
+
+Another method is using the ranger itself. With Loop On use Play Range and select range, you will hear it loop quickly with small ranges with you move around. Select a small range and then roll over the left hand side of the selection, an orange bar will appear. Selecting this will allow you to change the position of the range - select it and move the left to the other hand of the right side of the selection, then move around the sound, you will experience another form of time stretching.
