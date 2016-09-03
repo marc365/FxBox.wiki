@@ -1,0 +1,1 @@
+Text and ANSI videos can be streamed using network play, the play frequency sets the data rate.
