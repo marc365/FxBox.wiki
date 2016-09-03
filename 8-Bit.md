@@ -1,0 +1,1 @@
+There is a focus on 8 bit processing, other file formats can be imported and converted. There are a number of manual processes used to accomplish the conversion.
