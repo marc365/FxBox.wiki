@@ -1,0 +1,1 @@
+The network syncronization uses the OSC protocol, loop playing has been tested and works with AudioMulch but it is very difficult to keep an exact bpm. It will be tested with Renoise.
