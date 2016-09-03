@@ -1,0 +1,1 @@
+Up to 247 samples can be help in memory, accessible using the function keys and menu options. The samples can be exchanged during playback, real-time splicing can be achieved.
