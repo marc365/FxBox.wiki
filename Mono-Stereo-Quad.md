@@ -1,0 +1,1 @@
+Non interlaced audio, each channel is a separate buffer. A deinterlace process can be used on the imported WAV files.
