@@ -1,0 +1,1 @@
+Xor and encryption functions are included, custom combinations can be used for audio or data.
