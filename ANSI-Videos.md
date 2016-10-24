@@ -1,5 +1,6 @@
 A side effect of being able to play audio through a next is that sending and data is possible, including Text ANSI Videos - they can be streamed using network play, the play frequency sets the data rate.
 
+<pre>
 [?1049h[1;42r(B[m[4l[?7h[39;49m[39;49m[37m[40m[H[2J[1;13H.   .
 [12G:-=.:-
 :=-=-[26G.[4;14H:+=---:...-++-[4;38H..[5;15H-+===---=+===-----::...:[6;17H:-===---=+++=-:.[7;16H...=*+---=:.[7;73H. .[8;14H:::.    ..:[8;72H.  . .
@@ -2642,3 +2643,4 @@ A side effect of being able to play audio through a next is that sending and dat
 :+.[20;78H[19;72H[1K[20;59H=- [20;78H[20;58H.=.[20;78H[20;59H- [20;78H[20;58H::[20;78H[20;58H..[20;78H[71G[1K[78G[39;49m
 [42d[K[42;1H[?1049l
 [?1l>
+</pre>
