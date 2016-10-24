@@ -1,4 +1,4 @@
-A side effect of being able to play audio through a next is that sending and data is possible, including Text ANSI Videos - they can be streamed using network play, the play frequency sets the data rate.
+A side effect of being able to play audio through a network is that sending data is also possible, including Text ANSI Video data - they can be streamed using network play, the play frequency sets the data rate.
 
 <pre>
 [?1049h[1;42r(B[m[4l[?7h[39;49m[39;49m[37m[40m[H[2J[1;13H.   .
