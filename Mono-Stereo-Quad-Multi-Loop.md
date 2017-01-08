@@ -1,1 +1,0 @@
-The data is held in memory as non interlaced audio, each channel is a separate buffer. A deinterlace process can be used on imported WAV files.
