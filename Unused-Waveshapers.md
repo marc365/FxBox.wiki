@@ -10,16 +10,13 @@
           CHAIN$(1)="_DISTORTP"
           Gosub _OPENFXWIN
           FXN=DISN : FXSN=DISN : FXS$="%" : Gosub FXDRW
-      FXRUN$="DISDRW"
-      Gosub _RUNFXWIN
+          FXRUN$="DISDRW"
+          Gosub _RUNFXWIN
        End If 
        If Not REQ
           Return 
        End If 
-    End If 
-    If FOLDN<1
-       Return 
-    End If 
+    End If
     _DISTORTP:
     Gosub SET_PBANK
     If FX_LENGTH<2 Then Goto FLSHSCR
