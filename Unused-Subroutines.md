@@ -1,3 +1,35 @@
+    _POLYDRAW:
+    RENDERING=True
+    XWAVE=0 : YWAVE=HDR_H+(WVE_H/2) : SYWAVE=64 : SXWAVE=640 
+    D_LENGTH=Length(5)-ST-FIN
+    Cls 1,XWAVE,YWAVE-SYWAVE To XWAVE+SXWAVE+1,YWAVE+SYWAVE
+    Gosub DRWINFO
+    If Length(5)=0
+       Polyline XWAVE,YWAVE To SXWAVE,YWAVE
+       Return 
+    End If 
+    Ink 2
+    If D_LENGTH
+       AD=Start(5)+ST
+       S=(D_LENGTH*64)/SXWAVE
+       Plot XWAVE,YWAVE
+       DA=0
+       Repeat 
+          CN=Peek(AD+DA/256)
+          DX=XWAVE+((DA/256)*SXWAVE)/D_LENGTH
+          If CN<128
+             Polyline To DX,YWAVE+(CN*SYWAVE)/96
+          Else 
+             Polyline To DX,YWAVE+((CN-256)*SYWAVE)/96
+          End If 
+          DA=DA+S
+       Until DA/256>D_LENGTH
+    End If 
+    RENDERING=False
+    Goto _COPYWAVE
+
+-
+
     _DISTORT:
     Gosub SETREALTIME
     If _SHOW
@@ -105,6 +137,35 @@
        Gosub FLOAT
        CN#=1.5*CN#-0.5*CN#*CN#*CN#
        Gosub UNFLOAT
+       Poke FX,CN
+       Inc FX
+    Until FX>FXE
+    Return
+
+-
+
+    _AND:
+    Gosub SET_PBANK
+    If FX_LENGTH<2 Then Goto FLSHSCR
+    FX_LENGTH2=Length(CBANK)
+    If FX_LENGTH2=0 Then Goto _NOCOPY
+    Gosub _UNDOSET
+    FX_START2=Start(CBANK)
+    FX2=0
+    Repeat 
+       CN=Peek(FX)
+       CN2=Peek(FX_START2+FX2)
+       Gosub SIGN2
+       CN=CN and CN2
+       Inc FX2
+       If FX2>FX_LENGTH2
+          If _LPMIX
+             FX2=0
+          Else 
+             FX=FXE
+          End If 
+       End If 
+       Gosub UNSIGN
        Poke FX,CN
        Inc FX
     Until FX>FXE
