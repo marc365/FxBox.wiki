@@ -1,4 +1,4 @@
-there is a "continuous play" philosophy in fxbox, for some basic live sequencing techniques, bank swapping and reloading on the fly shouldn't interfere with playback and everything stays in time. there is a command sequencer that runs on the time divisions, there is a menu option Utilities >> Load Sequence and command SEQ {filename}. sequences are like a macro, but have multiple commands on each line, the commas and the line spaces are required. this one will loop forever if its filename is FLIP.ASC as it will kepp loading and stageing itself.
+there is a "continuous play" philosophy in fxbox, for some basic live sequencing techniques, bank swapping and reloading on the fly shouldn't interfere with playback and everything stays in time. there is a command sequencer that runs on the time divisions, there is a menu option Utilities >> Load Sequence and command SEQ {filename}. sequences are like a macro, but have multiple commands on each line, the commas and the line spaces are required. this one will loop forever if its filename is FLIP.ASC as it will keep loading and stageing itself.
 
     M=1,D=8,B=1,
     
