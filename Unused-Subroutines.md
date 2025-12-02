@@ -1,3 +1,14 @@
+    MIXFROMMARK:
+    If RL<2
+       FX_START=Start(PBANK)+RST
+       FX_LENGTH=(P_LENGTH*(PASS+1))-RST
+       FX=FX_START
+       FXE=FX_START+FX_LENGTH-1
+    End If 
+    Return 
+
+-    
+
     _POLYDRAW:
     RENDERING=True
     XWAVE=0 : YWAVE=HDR_H+(WVE_H/2) : SYWAVE=64 : SXWAVE=640 
