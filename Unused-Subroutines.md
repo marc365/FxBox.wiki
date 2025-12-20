@@ -1,3 +1,31 @@
+    ¯CHAIN:
+    _CHAIN=Val(T$)
+    Return
+
+    ¯SETFX:
+    Gosub CHECKFX
+    If MENFX or T$=_$
+       CHAIN$(_CHAIN)=T$
+    Else 
+       Goto ¯CANTFIND
+    End If 
+    Return 
+
+    _TGLREALTIME:
+    If REALTIME
+       REALTIME=False
+    Else 
+       REALTIME=True
+    End If 
+    Return 
+
+    DTA:
+    Data "CHAIN=","¯CHAIN"
+    Data "SETFX","¯SETFX"
+
+-
+
+
     MIXFROMMARK:
     If RL<2
        FX_START=Start(PBANK)+RST
