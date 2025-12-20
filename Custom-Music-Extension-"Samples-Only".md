@@ -1,0 +1,5 @@
+in build/extension/+music.s exists a heavily modified music extension. med, tracker, music, envelopes and sound effects are all removed and the extension has no vertical blank code initialization. it is %100 compatible with the editor and library, any code that references the removed functions just don't do anything. the only untested routine is in AMOS.library where Amal is able to access the Vu meter of the music, this is hard wired into the library, there would be no music playing so in theory this call should never happen. it has not been tested because it can't be. this is reported as the only unallocated reference in this extension hack. there is an overall speed increase when this is used, it works with the editor and its sound effects as sample banks are still supported.
+
+    the maximum volume is updated to 64 - this has a good overall improvement. 14bit encoded files work better.
+
+    the minimum period can now go down to 123 with 28836 hz in PAL as the maximum playback frequency.
