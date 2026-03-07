@@ -1,3 +1,58 @@
+    MEDTOTRACKER:
+    NN=0
+    _CHANNEL=0
+    For N=0 To Len(S$)-1 Step 4
+       Inc _CHANNEL
+       CN=Varptr(S$) : Add CN,N
+       'xnnnnnnn xxiiiiii cccccccc dddddddd 
+       _NOTE=Peek(CN) : Inc CN : Rem 0 - $7F
+       _INST=Peek(CN) : Inc CN : Rem 0 - $3F
+       _CMND=Peek(CN) : Inc CN : Rem 0 - $FF
+       _DATA=Peek(CN) : Rem 0 - $FF
+       If _NOTE>0
+          CN=_NOTE/12
+          CN2=_NOTE-(CN*12)
+          If CN2=0
+             Dec _NOTE : Dec CN
+          End If 
+          LINE$=LINE$+CHROM$(CN2) 
+          LINE$=LINE$+Str$(CN+1)-_SPACE$ : Rem octave
+       Else 
+          LINE$=LINE$+"---"
+       End If 
+       If _INST<32 
+          LINE$=LINE$+_SPACE$
+       Else  
+          LINE$=LINE$+"1"
+          Add _INST,-32
+       End If  
+       If _INST<10 
+          LINE$=LINE$+(Str$(_INST)-_SPACE$)
+       Else  
+          LINE$=LINE$+(Chr$(_INST-10+65)-_SPACE$)
+       End If  
+       If _CMND<16 
+          LINE$=LINE$+"0"
+       End If  
+       LINE$=LINE$+(Hex$(_CMND)-"$") 
+       If _DATA<16 
+          LINE$=LINE$+"0"
+       End If  
+       LINE$=LINE$+(Hex$(_DATA)-"$") 
+       Inc NN
+       If NN=TRACKS
+          Print Left$(LINE$,72) : Rem 8 channels  
+          _CHANNEL=0
+          LINE$=_$
+          NN=0
+       End If 
+    Next N
+    Return
+
+
+-
+
+
     ¯CHAIN:
     _CHAIN=Val(T$)
     Return
