@@ -1,0 +1,7 @@
+Octamed modules can be rendered into waveforms by being converted to a sequence first. _(unmute the video)_
+
+https://github.com/user-attachments/assets/9ea77310-c911-45fa-9e35-b98974f7c3cd
+
+The sequence runs the Piano on each step, it sets the Time Divison to the number of lines in the block and renders the samples into the waveform. the rendering process bypasses the dispatch queue to work on each step non-realtime the first time you play it. if the module is loaded into position 1 then blank waveforms are created for each track using the tempo to calculate the length, the samples from the module are loaded after these - at position 5 for a 4 track module etc. subsequently loading a module into position 5 or higher doesn't do that and preserves the first 4 tracks. the polyphonic piano setting has an effect on the mixing process. a requester is shown to select the block number to be rendered.
+
+Instrument transpose and fine tune are not implemented, volume is not implemented, loop definitions are not used, stereo samples probably double up in mono, no other effect commands are supported and the tempo calculation needs more work, 4 channel, 8 channel and mix-mode modules are supported. sometimes it creates unexpected results but thats great fun! get in touch if you have problems with a specific file or want me to listen to something...
