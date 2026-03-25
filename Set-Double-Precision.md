@@ -1,4 +1,4 @@
-### Ignore the error, there is no indication of where this is in the code but it continues to work in the interpreter with Set Double Precision added to the beginning of the code.
+### When you add the Set Double Precision command you will see this warning: you can ignore this warning, or remove it by using the AMOS Professional Re-tokeniser in the User menu.
 
 <img width="758" height="620" alt="fxbox_precision" src="https://github.com/user-attachments/assets/88fce8b1-3e06-4e53-8014-70e92efea082" />
 
