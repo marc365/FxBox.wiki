@@ -1,4 +1,4 @@
-in FxBox.VST/bin/debug you will find these three libraries ready to install:
+in vst.zip you will find these three libraries ready to install:
 
 	Bridge.FxBox.VST.dll
 
