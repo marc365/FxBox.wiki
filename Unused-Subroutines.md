@@ -1,3 +1,81 @@
+    _LOGICALSHIFTLEFT:
+    Gosub SETPBANK
+    If FX_LENGTH<2 Then Goto FLSHSCR
+    Gosub _UNDOSET
+    Repeat 
+       CN=Peek(FX) 
+       Ror.b 1,CN
+       Bclr 0,CN 
+       Bset 7,CN 
+       Poke FX,CN
+       Inc FX
+    Until FX>FXE
+    Return
+
+
+-
+
+    _ECHO:
+    If Not REALTIME
+       If PASS=0
+          WTXT$="Echo"
+          Gosub ECHO_WIN
+          _ECHON=_EFFN
+          If _ECHON<1 or Fn KEY_ESC
+             Gosub FLSHSCR
+             K$=_$
+             C=0
+             Return 
+          End If 
+       End If 
+    Else 
+       _ECHON=200
+    End If
+    Gosub SETPBANK
+    If FX_LENGTH<2 Then Goto FLSHSCR
+    FX=FX+_ECHON
+    Repeat 
+       CN=Peek(FX)
+       CN2=Peek(FX-_ECHON)
+       Gosub SIGN2
+       CN=(CN+CN2)/1.8
+       Gosub UNSIGN
+       Poke FX,CN
+       Inc FX
+    Until FX>FXE
+    Return
+
+    ECHO_WIN:
+    WX=98 : WY=26 : WX2=536 : WY2=122 : _COL=_WHITE : Gosub WIN
+    Ink _PANE,_WHITE
+    Paper _WHITE
+    Pen _GRAY
+    Locate ,6 : Centre " 2nd:"+Str$(Length(PBANK)/2)+" 3rd:"+Str$(Length(PBANK)/3)+" 4th:"+Str$(Length(PBANK)/4)+" 5th:"+Str$(Length(PBANK)/5)
+    Locate ,7 : Centre " 6th:"+Str$(Length(PBANK)/6)+" 7th:"+Str$(Length(PBANK)/7)+" 8th:"+Str$(Length(PBANK)/7)+" 9th:"+Str$(Length(PBANK)/9)
+    Locate ,8 : Centre " 12th:"+Str$(Length(PBANK)/12)+" 16th:"+Str$(Length(PBANK)/16)+" 24th:"+Str$(Length(PBANK)/24)+" 32nd:"+Str$(Length(PBANK)/32)
+    Locate ,9 : Centre " 48th:"+Str$(Length(PBANK)/48)+" 64th:"+Str$(Length(PBANK)/64)+" 96th:"+Str$(Length(PBANK)/96)+" 128th:"+Str$(Length(PBANK)/128)
+    _EFFN=0
+    T$=_$
+    Repeat 
+       If Fn KEY_PRESS and C<11
+          T$=T$+K$
+          Inc _EFFN
+       End If 
+       If C=65 and _EFFN>0
+          Dec _EFFN
+          T$=Mid$(T$,0,_COUNT)
+       End If 
+       Ink _BG,_WHITE
+       Text 226,89,"bytes:"+T$+_SCORE$+_SPACE$
+       Gosub GVAL
+    Until Fn KEY_RETURN or Fn KEY_ESC
+    _EFFN=Val(T$)
+    Return
+
+
+-
+
+
     MEDTOTRACKER:
     NN=0
     _CHANNEL=0
