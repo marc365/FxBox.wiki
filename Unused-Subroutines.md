@@ -1,4 +1,4 @@
-    _SQRTONEOLD:
+    _SQRTONE:
     Gosub T0NESET
     If Errtrap Then Goto NOMEMORY
     SAWN=0
@@ -27,7 +27,7 @@
     Until SAWN>8
     Return 
 
-    _SAWTONEOLD:
+    _SAWTONE:
     Gosub T0NESET
     If Errtrap Then Goto NOMEMORY
     SAWN=0
