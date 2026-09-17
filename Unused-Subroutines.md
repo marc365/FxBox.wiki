@@ -1,3 +1,140 @@
+    _SQRTONEOLD:
+    Gosub T0NESET
+    If Errtrap Then Goto NOMEMORY
+    SAWN=0
+    SAWMUL#=1.0
+    SYNTH:
+    Repeat 
+       Gosub SETPBANK
+       If FX_LENGTH<2 Then Goto FLSHSCR
+       N#=(_2PI#*(T0NEV#*SAWMUL#))/FREQ
+       Repeat 
+          If SAWN>0
+             CN2=Peek(FX)
+          Else 
+             CN2=0
+          End If 
+          Gosub _SIN
+          If SAWN>0
+             Poke FX,CN2+Int(CN/SAWMUL#)
+          Else 
+             Poke FX,CN
+          End If 
+          Inc FX
+       Until FX>FXE
+       SAWMUL#=SAWMUL#+2
+       Inc SAWN
+    Until SAWN>8
+    Return 
+
+    _SAWTONEOLD:
+    Gosub T0NESET
+    If Errtrap Then Goto NOMEMORY
+    SAWN=0
+    SAWMUL#=0.0
+    Goto SYNTH
+
+
+-
+
+
+    _MODULATED:
+    Gosub SETREALTIME
+    If FXSHOW
+       If PASS=0
+          Gosub SETPBANK
+          If FX_LENGTH<2
+             Goto FLSHSCR
+          End If 
+          N=0
+          CHAIN$(1)="_MODULATEDP"
+          Gosub _OPENFXWIN
+          FXN=MDN : FXSN=MDN : FXS$=_PERCENT$ : Gosub FXDRW
+          FXRUN$="MDDRW"
+          Gosub _RUNFXWIN
+       End If 
+       If Not REQ
+          Return 
+       End If 
+    End If 
+    _MODULATEDP:
+    Gosub SETPBANK
+    If FX_LENGTH<2 Then Goto FLSHSCR
+    Repeat 
+    CN2#=1.0 : CN#=0
+    Inc N
+    Repeat 
+       CN#=CN#+Sin(CN2#*(N#*(N)))/CN2#
+       CN2#=CN2#+MDV#
+       CN#=CN#*_PI2#
+    If MDV#>1 Then CN2=8 Else CN2=2
+    Until CN2#>CN2
+    Gosub T
+       Poke FX,CN
+       Inc FX
+    Until FX>FXE
+    Return 
+
+    MDDRW:
+    MDN=FXN
+    MDV#=MDN/32.0
+    If MDV#=0 Then MDV#=0.01
+    Locate 0,0 : Print MDV#
+    FXSN=MDN
+    Return
+
+
+-
+
+
+    _TRITONE:
+    Gosub T0NESET
+    If Errtrap Then Goto NOMEMORY
+    Gosub SETPBANK
+    If FX_LENGTH<2 Then Goto FLSHSCR
+    N#= Fn T0NE#
+    CN#=127
+    CN2#=(N#*T0NEA)/2
+    Repeat 
+       CN3#=T0NEA*Cos(N#*(FX-FX_START))
+       If CN3#>0
+          CN#=CN#+CN2#
+       Else If CN3#<0
+          CN#=CN#-CN2#
+       Else 
+          CN#=127
+       End If 
+       Poke FX,Int(CN#-127)
+       Inc FX
+    Until FX>FXE
+    Return 
+
+
+-
+
+
+    macros/triangular.asc
+    _SAWTONE
+    _COPY
+    _SQRTONE
+    _MODULATE
+    _RANGENONE
+
+
+-
+
+
+    macros/sawtooth.asc
+    _COSTONE
+    _COPY
+    _PLS50TONE
+    _MODULATE
+    _RANGENONE
+
+
+-
+
+
     _LOGICALSHIFTLEFT:
     Gosub SETPBANK
     If FX_LENGTH<2 Then Goto FLSHSCR
@@ -14,6 +151,7 @@
 
 
 -
+
 
     _ECHO:
     If Not REALTIME
