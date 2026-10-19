@@ -1,3 +1,102 @@
+    _MIX: Rem _SEL=1 
+    Gosub _MIXSET
+    FX_START2=Start(CBANK)+(FX_LENGTH2*PASS)
+    If _PPMIX
+       FX2=FX_LENGTH2
+    Else 
+       FX2=0 : CN3=1
+    End If 
+    Repeat 
+       CN=Peek(FX)
+       CN2=Peek(FX_START2+FX2)
+       If CN>127 : Rem SIGN _MIX CHECKCLIP  
+          Add CN,-256
+          If CN2>127
+             Add CN2,-256
+             CN=Min(127,(CN+CN2)-((CN*CN2)/-128))
+          Else 
+             Add CN,CN2
+          End If 
+       Else 
+          If CN2<128
+             CN=Max(-128,(CN+CN2)-((CN*CN2)/127))
+          Else 
+             Add CN,CN2-256
+          End If 
+       End If 
+       If CN<0 : Rem UNSIGN   
+          Poke FX,CN+256
+       Else 
+          Poke FX,CN
+       End If 
+       Inc NF
+       If _PPMIX and _LPMIX
+          If FX2=FX_LENGTH2
+             CN3=-1
+          Else If FX2=0
+             CN3=1
+          End If 
+       Else 
+          If FX2=FX_LENGTH2
+             If _LPMIX
+                FX2=0
+             Else 
+                FX=FXE
+             End If 
+          End If 
+       End If 
+       Add FX2,CN3
+       Inc FX
+    Until FX>FXE
+    _PPMIX=False
+    Return
+
+
+-
+
+
+    _DEINTERLEAVE32BIT:
+    Gosub SETPBANK
+    If FX_LENGTH<2 Then Goto FLSHSCR
+    FX_LENGTH2=FX_LENGTH/2
+    Gosub _WORKSET
+    Gosub _UNDOSET
+    FX_START2=Start(WBANK)
+    FX2=0
+    Add FXE,-4
+    Repeat 
+       Loke FX_START+FX2,Leek(FX)
+       Add FX,4
+       Loke FX_START2+FX2,Leek(FX)
+       Add FX,4
+       Add FX2,4
+    Until FX>FXE
+    Copy FX_START2,FX_START2+FX_LENGTH2 To FX_START+FX_LENGTH2
+    Goto _CLEARWORK
+
+
+-
+
+
+    _32BITFLIP:
+    Gosub MATH
+    Gosub SETPBANK
+    If FX_LENGTH<2 Then Goto FLSHSCR
+    Gosub _UNDOSET
+    CN=0
+    FX2=Start(WBANK)
+    Repeat 
+       CN3=Varptr(CN)
+       Gosub P32FLIP
+       Loke FX2,Leek(CN3) : Add FX2,4
+    Until FX>FXE
+    Return 
+
+
+
+-
+
+
     _SQRTONE:
     Gosub T0NESET
     If Errtrap Then Goto NOMEMORY
