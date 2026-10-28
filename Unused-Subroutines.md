@@ -1,3 +1,39 @@
+    HERMITE:
+    On _BYPS Gosub ¯PEEK4,¯DEEK4,¯TEEK4
+    On _BYPS Gosub ¯SIGN4B,¯SIGN4D,¯SIGN4T
+    A0#=0.5*(CNR-CNL)
+    A1#=CNL-2.5*CN+2*CNR-0.5*CN2
+    A2#=1.5*(CN-CNR)+0.5*(CN2-CNL)
+    If N#<1
+       CN=Int(((A2#*N#+A1#)*N#+A0#)*N#+CN)
+    Else 
+       CN=Int(A2#+A1#+A0#+CN)
+    End If 
+    On _BYPS Gosub ¯UNSIGNB,¯UNSIGND,¯UNSIGNT
+    Return 
+
+
+-
+
+
+    CUBIC:
+    On _BYPS Gosub ¯PEEK4,¯DEEK4,¯TEEK4
+    On _BYPS Gosub ¯SIGN4B,¯SIGN4D,¯SIGN4T
+    A0=(3*(CN-CNR)-CNL+CN2)/2
+    A1=2*CNR+CNL-(5*CN+CN2)/2
+    A2=(CNR-CNL)/2
+    If N#<1
+       CN=Int((((A0*N#)+A1)*N#+A2)*N#+CN)
+    Else 
+       CN=A0+A1+A2+CN
+    End If 
+    On _BYPS Gosub ¯UNSIGNB,¯UNSIGND,¯UNSIGNT
+    Return 
+
+
+-
+
+
     _MIX: Rem _SEL=1 
     Gosub _MIXSET
     FX_START2=Start(CBANK)+(FX_LENGTH2*PASS)
